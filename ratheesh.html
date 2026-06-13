@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ratheesh P M — Assistant Professor, CUSAT</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0D0D0D;
+    --white: #FFFFFF;
+    --gray-mid: #6B6B6B;
+    --gray-light: #E8E8E8;
+    --gray-pale: #F7F7F7;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--gray-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5vw;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    color: var(--black);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--black); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 5vw 8vw;
+    border-bottom: 1px solid var(--gray-light);
+    position: relative;
+  }
+
+  .hero-inner {
+    display: flex;
+    align-items: flex-end;
+    gap: 3rem;
+    width: 100%;
+  }
+
+  .hero-name-block {
+    flex: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 9vw, 8.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    color: var(--black);
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gray-mid);
+  }
+
+  .hero-rule-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding-bottom: 0.5rem;
+    border-left: 1px solid var(--black);
+    padding-left: 2rem;
+    min-width: 260px;
+    max-width: 320px;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.3;
+  }
+
+  .hero-dept {
+    font-size: 0.78rem;
+    color: var(--gray-mid);
+    line-height: 1.5;
+  }
+
+  .hero-contact-row {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-contact-row a {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--black);
+    text-decoration: none;
+    border-bottom: 1px solid var(--black);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .hero-contact-row a:hover { color: var(--gray-mid); border-color: var(--gray-mid); }
+
+  /* ── SECTION SHELL ── */
+  section {
+    padding: 6rem 5vw;
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    margin-bottom: 3.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 40px;
+    background: var(--gray-light);
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .about-pull {
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+    line-height: 1.35;
+    color: var(--black);
+  }
+
+  .about-body {
+    color: var(--gray-mid);
+    font-size: 0.9rem;
+    line-height: 1.85;
+  }
+
+  .about-body p + p { margin-top: 1rem; }
+
+  .interests-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2rem;
+  }
+
+  .tag {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--black);
+    border: 1px solid var(--gray-light);
+    padding: 0.35rem 0.85rem;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-list { display: flex; flex-direction: column; gap: 0; }
+
+  .edu-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--gray-light);
+  }
+  .edu-item:first-child { border-top: 1px solid var(--gray-light); }
+
+  .edu-year {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: var(--gray-light);
+    padding-top: 0.2rem;
+  }
+
+  .edu-degree {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-inst {
+    font-size: 0.8rem;
+    color: var(--gray-mid);
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--gray-light);
+    position: relative;
+  }
+  .exp-item:first-child { border-top: 1px solid var(--gray-light); }
+
+  .exp-year {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--gray-mid);
+    letter-spacing: 0.06em;
+    padding-top: 0.25rem;
+  }
+
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .exp-place {
+    font-size: 0.8rem;
+    color: var(--gray-mid);
+  }
+
+  /* ── RESPONSIBILITIES ── */
+  .resp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 0;
+  }
+
+  .resp-item {
+    padding: 1.8rem 2rem 1.8rem 0;
+    border-bottom: 1px solid var(--gray-light);
+    border-right: 1px solid var(--gray-light);
+    font-size: 0.83rem;
+    color: var(--black);
+    line-height: 1.6;
+  }
+
+  .resp-item:nth-child(2n) { border-right: none; }
+
+  .resp-dot {
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    background: var(--black);
+    border-radius: 50%;
+    margin-right: 0.6rem;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+
+  /* ── MEMBERSHIPS ── */
+  .member-block {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    padding: 3rem 0;
+    border-top: 1px solid var(--gray-light);
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .member-num {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 6vw, 5rem);
+    color: var(--gray-light);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .member-text { font-size: 0.9rem; color: var(--black); line-height: 1.6; }
+  .member-text strong { font-weight: 600; }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .contact-heading {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    line-height: 1.2;
+    margin-bottom: 2rem;
+  }
+
+  .contact-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .contact-row-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+  }
+
+  .contact-row-value {
+    font-size: 0.9rem;
+    color: var(--black);
+  }
+
+  .contact-row-value a {
+    color: var(--black);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gray-light);
+    transition: border-color 0.2s;
+  }
+  .contact-row-value a:hover { border-color: var(--black); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 5vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    color: var(--gray-mid);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero-inner { flex-direction: column; align-items: flex-start; gap: 2rem; }
+    .hero-rule-block { border-left: none; padding-left: 0; border-top: 1px solid var(--black); padding-top: 1.5rem; min-width: unset; max-width: unset; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .edu-item, .exp-item { grid-template-columns: 70px 1fr; gap: 1rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .resp-item { border-right: none; }
+    .member-block { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    nav { padding: 0 4vw; }
+    .nav-links { display: none; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fade-in {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Ratheesh P M</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#responsibilities">Roles</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-name-block">
+      <p class="hero-eyebrow">Academic Portfolio</p>
+      <h1 class="hero-name">Ratheesh<br/><em>P M</em></h1>
+    </div>
+    <div class="hero-rule-block">
+      <p class="hero-title">Assistant Professor<br/>Department of Instrumentation</p>
+      <p class="hero-dept">Cochin University of Science<br/>and Technology, Kochi</p>
+      <div class="hero-contact-row">
+        <a href="tel:+919447634188">+91 9447 634 188</a>
+        <a href="https://din.cusat.ac.in/teacher/ratheesh-p-m" target="_blank">CUSAT Profile</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label fade-in">About</p>
+  <div class="about-grid">
+    <div class="about-pull fade-in">
+      Two decades of teaching, research, and institutional service in instrumentation engineering.
+    </div>
+    <div class="about-body fade-in">
+      <p>Ratheesh P M began his teaching career on 6 September 2000 in the Department of Electronics at Model Polytechnic College, Vadakara, under IHRD Kerala. He subsequently served at the Institute of Engineering and Technology, University of Calicut, and at the College of Engineering, Vadakara (CAPE, Govt. of Kerala) from August 2002 to September 2015.</p>
+      <p>He joined the Department of Instrumentation, CUSAT on 2 September 2015, where he continues to serve as Assistant Professor. He has been a Life Member of the Indian Society for Technical Education (ISTE) since 2004, and is currently pursuing his PhD with a focus on Multi-Sensor Data Fusion.</p>
+      <div class="interests-row">
+        <span class="tag">Image Processing</span>
+        <span class="tag">Multi-Sensor Data Fusion</span>
+        <span class="tag">Signal Processing</span>
+        <span class="tag">Soft Computing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label fade-in">Education</p>
+  <div class="edu-list">
+    <div class="edu-item fade-in">
+      <span class="edu-year">2000</span>
+      <div>
+        <p class="edu-degree">B.Tech in Applied Electronics &amp; Instrumentation Engineering</p>
+        <p class="edu-inst">MES College of Engineering, Kuttippuram — University of Calicut</p>
+      </div>
+    </div>
+    <div class="edu-item fade-in">
+      <span class="edu-year">2009</span>
+      <div>
+        <p class="edu-degree">M.Tech in Electronics</p>
+        <p class="edu-inst">Department of Electronics, Cochin University of Science and Technology (CUSAT)</p>
+      </div>
+    </div>
+    <div class="edu-item fade-in">
+      <span class="edu-year">—</span>
+      <div>
+        <p class="edu-degree">PhD (Pursuing)</p>
+        <p class="edu-inst">Department of Instrumentation, CUSAT &nbsp;·&nbsp; Research Area: Multi-Sensor Data Fusion</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label fade-in">Experience</p>
+  <div class="exp-list">
+
+    <div class="exp-item fade-in">
+      <span class="exp-year">2000</span>
+      <div>
+        <p class="exp-role">Lecturer in Electronics Engineering</p>
+        <p class="exp-place">Model Polytechnic College, Vadakara &amp; Kalliassery — IHRD Kerala</p>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <span class="exp-year">2002</span>
+      <div>
+        <p class="exp-role">Lecturer in Electronics &amp; Communication Engineering</p>
+        <p class="exp-place">Institute of Engineering and Technology, University of Calicut</p>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <span class="exp-year">2002 – 2015</span>
+      <div>
+        <p class="exp-role">Lecturer → Assistant Professor, Electronics &amp; Instrumentation Engineering</p>
+        <p class="exp-place">College of Engineering, Vadakara — CAPE, Dept. of Co-operation, Govt. of Kerala</p>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <span class="exp-year">2011</span>
+      <div>
+        <p class="exp-role">Assistant Engineer (Electrical Engineering)</p>
+        <p class="exp-place">110 kV Substation, Nadapuram &nbsp;·&nbsp; Mar 2011 – Jun 2011</p>
+      </div>
+    </div>
+
+    <div class="exp-item fade-in">
+      <span class="exp-year">2015 –<br/>Present</span>
+      <div>
+        <p class="exp-role">Assistant Professor, Department of Instrumentation</p>
+        <p class="exp-place">Cochin University of Science and Technology (CUSAT), Kochi, Kerala</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESPONSIBILITIES -->
+<section id="responsibilities">
+  <p class="section-label fade-in">Roles &amp; Responsibilities</p>
+  <div class="resp-grid">
+    <div class="resp-item fade-in"><span class="resp-dot"></span>Member, Board of Studies in Instrumentation, CUSAT</div>
+    <div class="resp-item fade-in"><span class="resp-dot"></span>Subject Expert, Board of Studies in Instrumentation, University of Calicut</div>
+    <div class="resp-item fade-in"><span class="resp-dot"></span>Member, External Review Panel of NPOL (DRDO), Cochin</div>
+    <div class="resp-item fade-in"><span class="resp-dot"></span>NAAC Coordinator, Department — NAAC Visits 2016 &amp; 2021</div>
+    <div class="resp-item fade-in"><span class="resp-dot"></span>Faculty-in-Charge, AICTE Approval for M.Tech Instrumentation Technology (since 2017)</div>
+    <div class="resp-item fade-in"><span class="resp-dot"></span>Faculty-in-Charge, Anti-Narcotic Cell, Department</div>
+    <div class="resp-item fade-in"><span class="resp-dot"></span>Coordinator, National Seminars on "Advances in Scientific &amp; Industrial Instrumentation" (2016–2020)</div>
+    <div class="resp-item fade-in"><span class="resp-dot"></span>SPOC, AICTE Hackathon 2017 &amp; 2018</div>
+    <div class="resp-item fade-in"><span class="resp-dot"></span>Coordinator, Student Induction Programme, Department</div>
+    <div class="resp-item fade-in"><span class="resp-dot"></span>Department Coordinator, "Shasthrayan"</div>
+    <div class="resp-item fade-in"><span class="resp-dot"></span>Department Placement Officer (until 2020)</div>
+    <div class="resp-item fade-in"><span class="resp-dot"></span>Faculty-in-Charge, Department Website (until 2020)</div>
+  </div>
+
+  <div class="member-block fade-in" style="margin-top:4rem;">
+    <div class="member-num">ISTE</div>
+    <div class="member-text">
+      <strong>Life Member — Indian Society for Technical Education</strong><br/>
+      Member since 2004. Committed to the advancement of technical education across India.
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label fade-in">Contact</p>
+  <div class="contact-grid">
+    <div class="fade-in">
+      <h2 class="contact-heading">Get in<br/><em style="font-style:italic; color:var(--gray-mid);">touch.</em></h2>
+    </div>
+    <div class="contact-detail fade-in">
+      <div class="contact-row">
+        <span class="contact-row-label">Phone</span>
+        <span class="contact-row-value"><a href="tel:+919447634188">+91 9447 634 188</a></span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-row-label">Address</span>
+        <span class="contact-row-value">Department of Instrumentation,<br/>Cochin University of Science and Technology,<br/>Cochin University P.O., Kochi – 682022</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-row-label">Institution</span>
+        <span class="contact-row-value">
+          <a href="https://din.cusat.ac.in/teacher/ratheesh-p-m" target="_blank">CUSAT Faculty Profile ↗</a>
+        </span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-row-label">LinkedIn</span>
+        <span class="contact-row-value">
+          <a href="https://www.linkedin.com/in/ratheesh-p-m-ab265818/" target="_blank">linkedin.com/in/ratheesh-p-m-ab265818 ↗</a>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Ratheesh P M &nbsp;·&nbsp; Department of Instrumentation, CUSAT</span>
+  <span>© 2025</span>
+</footer>
+
+<script>
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
